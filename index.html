@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Engineer 2027 — 181-Day Tracker</title>
+  <meta name="description" content="Day-by-day plan to become an AI Engineer by June 2027. Tick off each day and track your progress." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">🎯</span>
+        <div>
+          <strong>AI Engineer 2027</strong>
+          <small>181-day tracker · 1 Jan – 30 Jun 2027</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnExport" class="btn ghost" type="button">⬇ Export backup</button>
+        <label class="btn ghost file-label" for="importFile">⬆ Import</label>
+        <input id="importFile" type="file" accept=".json,application/json" hidden />
+        <button id="btnReset" class="btn danger-ghost" type="button">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero / progress -->
+    <section class="hero card">
+      <div class="hero-left">
+        <h1>Become an AI Engineer<br />by June 2027</h1>
+        <p class="sub">Beginner → Python, Data &amp; SQL, ML, Deep Learning, GenAI/RAG, Deployment. One day at a time.</p>
+
+        <div id="todaySpotlight" class="spotlight" aria-live="polite"></div>
+      </div>
+
+      <div class="hero-ring">
+        <svg viewBox="0 0 120 120" class="ring" role="img" aria-label="Overall progress">
+          <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+          <circle id="ringFg" class="ring-fg" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="ring-centre">
+          <strong id="pctText">0%</strong>
+          <small id="pctSub">0 / 181 days</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats" aria-label="Statistics">
+      <div class="stat card"><small>✅ Done</small><strong id="statDone">0</strong><span>days completed</span></div>
+      <div class="stat card"><small>🔥 Streak</small><strong id="statStreak">0</strong><span>days in a row</span></div>
+      <div class="stat card"><small>⏳ Remaining</small><strong id="statRemaining">181</strong><span id="remainSub">days to go</span></div>
+      <div class="stat card"><small>📍 Current phase</small><strong id="statPhase" class="stat-phase">Phase 0</strong><span id="statPhaseSub">Setup + Python Kickstart</span></div>
+    </section>
+
+    <!-- Phase progress -->
+    <section class="card">
+      <div class="section-head">
+        <h2>Progress by phase</h2>
+        <span id="phaseSummary" class="muted">0% overall</span>
+      </div>
+      <div id="phaseBars" class="phase-bars"></div>
+    </section>
+
+    <!-- Controls -->
+    <section class="card controls">
+      <div class="control-row">
+        <label class="grow">
+          <span>🔎 Search</span>
+          <input id="searchInput" type="search" placeholder="Search topic, e.g. RAG, SQL, PyTorch…" autocomplete="off" />
+        </label>
+        <label>
+          <span>Phase</span>
+          <select id="phaseSelect"><option value="">All phases</option></select>
+        </label>
+        <label>
+          <span>Status</span>
+          <select id="statusSelect">
+            <option value="">All statuses</option>
+            <option value="Not started">Not started</option>
+            <option value="In progress">In progress</option>
+            <option value="Done">Done</option>
+            <option value="Skipped — reschedule">Skipped — reschedule</option>
+          </select>
+        </label>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Quick filters">
+        <button class="tab active" data-view="all" type="button">All days</button>
+        <button class="tab" data-view="today" type="button">Today / Next up</button>
+        <button class="tab" data-view="overdue" type="button">Overdue unfinished</button>
+        <button class="tab" data-view="done" type="button">Completed</button>
+        <button class="tab" data-view="upcoming" type="button">Upcoming</button>
+        <span class="spacer"></span>
+        <span id="resultCount" class="muted"></span>
+      </div>
+      <p class="hint">💾 Your ticks &amp; notes auto-save in this browser (localStorage). Use <strong>Export backup</strong> regularly — and to move progress to another device/browser, import that file there.</p>
+    </section>
+
+    <!-- Day list -->
+    <section id="dayList" class="day-list" aria-label="Day by day plan"></section>
+    <div id="emptyState" class="card empty" hidden>
+      <h3>Nothing matches those filters</h3>
+      <p>Try a different search, phase, or status.</p>
+      <button id="clearFilters" class="btn primary" type="button">Clear filters</button>
+    </div>
+
+    <footer class="footer muted">
+      Built for the plan in <code>AI-Engineer-Day-to-Day-Plan-Jan-Jun-2027.md</code> · Mon–Fri 90 min (45 learn + 45 code) · Sat project day · Sun review<br />
+      Deployed on Vercel as a static site — no login, no database needed. See <code>README.md</code> in this folder for deployment steps.
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
